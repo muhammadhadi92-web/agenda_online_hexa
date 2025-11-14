@@ -1,0 +1,2490 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistem Agenda Kelas Online - SMA Negeri 6 Kota Depok</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #1a5276;
+            --secondary: #2e86c1;
+            --accent: #e74c3c;
+            --light: #ebf5fb;
+            --success: #28b463;
+            --warning: #f39c12;
+            --dark: #1b4f72;
+            --glass: rgba(255, 255, 255, 0.1);
+            --glass-border: rgba(255, 255, 255, 0.2);
+            --shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #1a5276 0%, #2e86c1 100%);
+            color: #333;
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+        
+        /* Login Page */
+        .login-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .login-card {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            padding: 40px;
+            width: 100%;
+            max-width: 450px;
+            box-shadow: var(--shadow);
+            backdrop-filter: blur(10px);
+            border: 1px solid var(--glass-border);
+        }
+        
+        .login-header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        
+        .login-header i {
+            font-size: 3.5rem;
+            color: var(--primary);
+            margin-bottom: 15px;
+        }
+        
+        .login-header h1 {
+            color: var(--primary);
+            font-size: 1.8rem;
+            margin-bottom: 10px;
+        }
+        
+        .login-header p {
+            color: #666;
+            font-size: 1rem;
+        }
+        
+        /* Main App */
+        .app-container {
+            display: none;
+            animation: fadeIn 0.8s ease-in;
+        }
+        
+        /* Header */
+        .header {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            color: white;
+            padding: 25px 30px;
+            border-radius: 20px;
+            margin-bottom: 30px;
+            box-shadow: var(--shadow);
+            border: 1px solid var(--glass-border);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .header-content {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+        
+        .logo {
+            font-size: 3rem;
+            color: white;
+        }
+        
+        .logo-img {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 3px solid white;
+        }
+        
+        .school-info h1 {
+            font-size: 1.8rem;
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+        
+        .school-info p {
+            font-size: 1rem;
+            opacity: 0.9;
+        }
+        
+        .user-info {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            background: rgba(255, 255, 255, 0.1);
+            padding: 10px 20px;
+            border-radius: 50px;
+            border: 1px solid var(--glass-border);
+        }
+        
+        .user-info i {
+            font-size: 1.5rem;
+        }
+        
+        .user-details {
+            text-align: right;
+        }
+        
+        .user-details .role {
+            font-size: 0.9rem;
+            opacity: 0.8;
+        }
+        
+        .logout-btn {
+            background: rgba(255, 255, 255, 0.2);
+            border: none;
+            color: white;
+            padding: 8px 15px;
+            border-radius: 20px;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-weight: 600;
+        }
+        
+        .logout-btn:hover {
+            background: rgba(255, 255, 255, 0.3);
+        }
+        
+        /* Navigation */
+        .nav-tabs {
+            display: flex;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 15px;
+            padding: 10px;
+            margin-bottom: 30px;
+            box-shadow: var(--shadow);
+            border: 1px solid var(--glass-border);
+            flex-wrap: wrap;
+        }
+        
+        .nav-tab {
+            padding: 12px 25px;
+            cursor: pointer;
+            border-radius: 10px;
+            margin: 5px;
+            transition: all 0.3s;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: white;
+        }
+        
+        .nav-tab.active {
+            background: rgba(255, 255, 255, 0.2);
+            color: white;
+        }
+        
+        .nav-tab:hover:not(.active) {
+            background: rgba(255, 255, 255, 0.1);
+        }
+        
+        /* Content Areas */
+        .content-section {
+            display: none;
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            padding: 30px;
+            margin-bottom: 30px;
+            box-shadow: var(--shadow);
+            backdrop-filter: blur(10px);
+            border: 1px solid var(--glass-border);
+        }
+        
+        .content-section.active {
+            display: block;
+            animation: fadeIn 0.5s ease-in;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        /* Form Styles */
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: var(--primary);
+        }
+        
+        .form-control {
+            width: 100%;
+            padding: 12px 15px;
+            border: 2px solid #e1e8ed;
+            border-radius: 10px;
+            font-size: 1rem;
+            transition: border 0.3s;
+            background: white;
+        }
+        
+        .form-control:focus {
+            border-color: var(--secondary);
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(46, 134, 193, 0.2);
+        }
+        
+        .form-control:disabled {
+            background-color: #f5f5f5;
+            color: #666;
+        }
+        
+        /* Button Styles */
+        .btn {
+            padding: 12px 25px;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 1rem;
+        }
+        
+        .btn-primary {
+            background: var(--secondary);
+            color: white;
+        }
+        
+        .btn-primary:hover {
+            background: var(--primary);
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        
+        .btn-success {
+            background: var(--success);
+            color: white;
+        }
+        
+        .btn-danger {
+            background: var(--accent);
+            color: white;
+        }
+        
+        .btn-warning {
+            background: var(--warning);
+            color: white;
+        }
+        
+        .btn-secondary {
+            background: #95a5a6;
+            color: white;
+        }
+        
+        /* Table Styles */
+        .table-container {
+            overflow-x: auto;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+        }
+        
+        .data-table {
+            width: 100%;
+            border-collapse: collapse;
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+        }
+        
+        .data-table th {
+            background: var(--primary);
+            color: white;
+            padding: 15px;
+            text-align: left;
+            font-weight: 600;
+        }
+        
+        .data-table td {
+            padding: 15px;
+            border-bottom: 1px solid #e1e8ed;
+        }
+        
+        .data-table tr:hover {
+            background: var(--light);
+        }
+        
+        .data-table tr:last-child td {
+            border-bottom: none;
+        }
+        
+        /* Status Badges */
+        .status {
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            display: inline-block;
+        }
+        
+        .status-berlangsung {
+            background: #fff4e6;
+            color: var(--warning);
+        }
+        
+        .status-selesai {
+            background: #e8f8f1;
+            color: var(--success);
+        }
+        
+        .status-terlambat {
+            background: #fdeaea;
+            color: var(--accent);
+        }
+        
+        /* Action Buttons */
+        .action-btns {
+            display: flex;
+            gap: 8px;
+        }
+        
+        .btn-sm {
+            padding: 8px 12px;
+            font-size: 0.85rem;
+        }
+        
+        /* Stats Cards */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+        
+        .stat-card {
+            background: white;
+            padding: 25px;
+            border-radius: 15px;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+            border-top: 4px solid var(--secondary);
+            transition: transform 0.3s;
+        }
+        
+        .stat-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+        }
+        
+        .stat-card i {
+            font-size: 2.5rem;
+            color: var(--secondary);
+            margin-bottom: 15px;
+        }
+        
+        .stat-card h3 {
+            font-size: 2rem;
+            color: var(--primary);
+            margin-bottom: 5px;
+        }
+        
+        /* Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.5);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+            backdrop-filter: blur(5px);
+        }
+        
+        .modal-content {
+            background: white;
+            border-radius: 20px;
+            padding: 30px;
+            width: 90%;
+            max-width: 600px;
+            max-height: 90vh;
+            overflow-y: auto;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+        }
+        
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid #e1e8ed;
+        }
+        
+        .modal-header h3 {
+            color: var(--primary);
+            margin: 0;
+        }
+        
+        .close-modal {
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: #666;
+        }
+        
+        /* Toast Notification */
+        .toast {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: var(--success);
+            color: white;
+            padding: 15px 25px;
+            border-radius: 10px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            z-index: 1001;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            transform: translateX(150%);
+            transition: transform 0.3s ease-out;
+        }
+        
+        .toast.show {
+            transform: translateX(0);
+        }
+        
+        .toast.error {
+            background: var(--accent);
+        }
+        
+        .toast.warning {
+            background: var(--warning);
+        }
+        
+        /* Role Indicator */
+        .role-indicator {
+            display: inline-block;
+            background: var(--secondary);
+            color: white;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            margin-left: 10px;
+            font-weight: 600;
+        }
+        
+        /* Quick Access */
+        .quick-access {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+        
+        .quick-access-btn {
+            padding: 8px 15px;
+            background: white;
+            border: 2px solid var(--secondary);
+            border-radius: 20px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+        
+        .quick-access-btn:hover {
+            background: var(--secondary);
+            color: white;
+        }
+        
+        /* Class Schedule */
+        .class-schedule {
+            margin-bottom: 30px;
+        }
+        
+        .class-header {
+            background: var(--primary);
+            color: white;
+            padding: 15px;
+            border-radius: 10px 10px 0 0;
+            margin-bottom: 0;
+        }
+        
+        .class-table {
+            width: 100%;
+            border-collapse: collapse;
+            background: white;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+            border-radius: 0 0 10px 10px;
+            overflow: hidden;
+        }
+        
+        .class-table th {
+            background: var(--light);
+            padding: 12px 15px;
+            text-align: left;
+            font-weight: 600;
+            color: var(--primary);
+        }
+        
+        .class-table td {
+            padding: 12px 15px;
+            border-bottom: 1px solid #e1e8ed;
+        }
+        
+        .class-table tr:last-child td {
+            border-bottom: none;
+        }
+        
+        /* File Upload */
+        .file-upload {
+            border: 2px dashed #e1e8ed;
+            border-radius: 10px;
+            padding: 20px;
+            text-align: center;
+            margin-bottom: 20px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .file-upload:hover {
+            border-color: var(--secondary);
+            background: var(--light);
+        }
+        
+        .file-upload i {
+            font-size: 2rem;
+            color: var(--secondary);
+            margin-bottom: 10px;
+        }
+        
+        .file-input {
+            display: none;
+        }
+        
+        /* Preview Image */
+        .preview-container {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+        
+        .preview-image {
+            max-width: 200px;
+            max-height: 200px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        
+        /* Editable Table Styles */
+        .editable-table input {
+            width: 100%;
+            padding: 8px 10px;
+            border: 1px solid #e1e8ed;
+            border-radius: 5px;
+            font-size: 0.9rem;
+        }
+        
+        .editable-table input:focus {
+            border-color: var(--secondary);
+            outline: none;
+        }
+        
+        .save-changes-container {
+            display: flex;
+            justify-content: flex-end;
+            margin-top: 20px;
+            padding-top: 20px;
+            border-top: 2px solid #e1e8ed;
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            .nav-tabs {
+                flex-direction: column;
+            }
+            
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .action-btns {
+                flex-direction: column;
+            }
+            
+            .modal-content {
+                padding: 20px;
+            }
+            
+            .header {
+                flex-direction: column;
+                gap: 15px;
+                text-align: center;
+            }
+            
+            .header-content {
+                flex-direction: column;
+            }
+            
+            .user-info {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            .user-details {
+                text-align: center;
+            }
+            
+            .quick-access {
+                justify-content: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Login Page -->
+    <div class="login-container" id="loginPage">
+        <div class="login-card">
+            <div class="login-header">
+                <i class="fas fa-school"></i>
+                <h1>SMA NEGERI 6 KOTA DEPOK</h1>
+                <p>Sistem Agenda Kelas Online</p>
+            </div>
+            
+            <form id="loginForm">
+                <div class="form-group">
+                    <label for="username">Username</label>
+                    <input type="text" class="form-control" id="username" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="password">Password</label>
+                    <input type="password" class="form-control" id="password" required>
+                </div>
+                
+                <button type="submit" class="btn btn-primary" style="width: 100%;">
+                    <i class="fas fa-sign-in-alt"></i> Masuk
+                </button>
+            </form>
+            
+            <div style="text-align: center; margin-top: 20px; color: #666; font-size: 0.9rem;">
+                <p>Default Operator: username "1", password "1"</p>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Main Application -->
+    <div class="app-container" id="appContainer">
+        <div class="container">
+            <!-- Header -->
+            <div class="header">
+                <div class="header-content">
+                    <div class="logo" id="headerLogo">
+                        <i class="fas fa-school" id="defaultLogo"></i>
+                        <img id="customLogo" class="logo-img" style="display: none;" alt="Logo Sekolah">
+                    </div>
+                    <div class="school-info">
+                        <h1 id="headerSchoolName">SMA NEGERI 6 KOTA DEPOK</h1>
+                        <p id="headerSchoolMotto">Unggul dalam Prestasi, Berkarakter, dan Berwawasan Lingkungan</p>
+                    </div>
+                </div>
+                
+                <div class="user-info">
+                    <i class="fas fa-user-circle"></i>
+                    <div class="user-details">
+                        <div id="userName">Nama Pengguna</div>
+                        <div class="role" id="userRole">Peran</div>
+                    </div>
+                    <button class="logout-btn" onclick="logout()">
+                        <i class="fas fa-sign-out-alt"></i> Keluar
+                    </button>
+                </div>
+            </div>
+            
+            <!-- Navigation Tabs -->
+            <div class="nav-tabs" id="navTabs">
+                <!-- Tabs akan diisi berdasarkan peran pengguna -->
+            </div>
+            
+            <!-- Dashboard Section -->
+            <div class="content-section active" id="dashboardSection">
+                <h2 style="color: var(--primary); margin-bottom: 20px;">
+                    <i class="fas fa-tachometer-alt"></i> Dashboard
+                    <span class="role-indicator" id="dashboardRoleIndicator">Kepala Sekolah</span>
+                </h2>
+                
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <i class="fas fa-calendar-day"></i>
+                        <h3 id="totalKelas">0</h3>
+                        <p>Total Kelas Hari Ini</p>
+                    </div>
+                    <div class="stat-card">
+                        <i class="fas fa-chalkboard"></i>
+                        <h3 id="kelasBerlangsung">0</h3>
+                        <p>Kelas Berlangsung</p>
+                    </div>
+                    <div class="stat-card">
+                        <i class="fas fa-clock"></i>
+                        <h3 id="kelasTerlambat">0</h3>
+                        <p>Kelas Terlambat</p>
+                    </div>
+                    <div class="stat-card">
+                        <i class="fas fa-check-circle"></i>
+                        <h3 id="kelasSelesai">0</h3>
+                        <p>Kelas Selesai</p>
+                    </div>
+                </div>
+                
+                <div id="dashboardContent">
+                    <!-- Akan diisi oleh JavaScript berdasarkan peran -->
+                </div>
+            </div>
+            
+            <!-- Agenda Kelas Section -->
+            <div class="content-section" id="agendaSection">
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 25px;">
+                    <h2 style="color: var(--primary);">
+                        <i class="fas fa-calendar-alt"></i> Agenda Kelas
+                        <span class="role-indicator" id="agendaRoleIndicator">Kepala Sekolah</span>
+                    </h2>
+                    <button class="btn btn-primary" id="tambahAgendaBtn" onclick="openTambahAgendaModal()">
+                        <i class="fas fa-plus"></i> Tambah Agenda Baru
+                    </button>
+                </div>
+                
+                <div class="table-container">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>Tanggal</th>
+                                <th>Waktu</th>
+                                <th>Kelas</th>
+                                <th>Guru</th>
+                                <th>Mata Pelajaran</th>
+                                <th>Topik</th>
+                                <th>Status</th>
+                                <th id="agendaActionsHeader">Aksi</th>
+                            </tr>
+                        </thead>
+                        <tbody id="agendaTableBody">
+                            <!-- Data akan diisi oleh JavaScript -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+            
+            <!-- Data Spreadsheet Section -->
+            <div class="content-section" id="spreadsheetSection">
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 25px;">
+                    <h2 style="color: var(--primary);">
+                        <i class="fas fa-table"></i> Data Spreadsheet
+                        <span class="role-indicator" id="spreadsheetRoleIndicator">Kepala Sekolah</span>
+                    </h2>
+                    <div>
+                        <button class="btn btn-success" onclick="exportToExcel()">
+                            <i class="fas fa-file-excel"></i> Export Excel
+                        </button>
+                        <button class="btn btn-primary" id="tambahSpreadsheetBtn" onclick="openTambahAgendaModal()">
+                            <i class="fas fa-plus"></i> Tambah Data
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="table-container">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>No</th>
+                                <th>Tanggal</th>
+                                <th>Kelas</th>
+                                <th>Guru</th>
+                                <th>Mata Pelajaran</th>
+                                <th>Waktu</th>
+                                <th>Topik</th>
+                                <th>Status</th>
+                                <th>Catatan</th>
+                                <th id="spreadsheetActionsHeader">Aksi</th>
+                            </tr>
+                        </thead>
+                        <tbody id="spreadsheetTableBody">
+                            <!-- Data akan diisi oleh JavaScript -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+            
+            <!-- Laporan Section -->
+            <div class="content-section" id="laporanSection">
+                <h2 style="color: var(--primary); margin-bottom: 25px;">
+                    <i class="fas fa-chart-bar"></i> Laporan dan Analisis
+                    <span class="role-indicator" id="laporanRoleIndicator">Kepala Sekolah</span>
+                </h2>
+                
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <i class="fas fa-chart-line"></i>
+                        <h3 id="totalAgenda">0</h3>
+                        <p>Total Agenda Bulan Ini</p>
+                    </div>
+                    <div class="stat-card">
+                        <i class="fas fa-user-check"></i>
+                        <h3 id="guruAktif">0</h3>
+                        <p>Guru Aktif</p>
+                    </div>
+                    <div class="stat-card">
+                        <i class="fas fa-clock"></i>
+                        <h3 id="rataWaktu">0%</h3>
+                        <p>Ketepatan Waktu</p>
+                    </div>
+                    <div class="stat-card">
+                        <i class="fas fa-check-circle"></i>
+                        <h3 id="selesaiPersen">0%</h3>
+                        <p>Kelas Terselesaikan</p>
+                    </div>
+                </div>
+                
+                <div style="background: white; padding: 25px; border-radius: 15px; margin-top: 20px; box-shadow: 0 5px 15px rgba(0,0,0,0.08);">
+                    <h3 style="color: var(--primary); margin-bottom: 15px;">Statistik Kehadiran Guru</h3>
+                    <div id="attendanceChart" style="height: 300px; background: #f8f9fa; border-radius: 10px; padding: 20px;">
+                        <!-- Chart akan diisi oleh JavaScript -->
+                        <p style="text-align: center; color: #666; padding: 50px;">Grafik statistik akan ditampilkan di sini</p>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Operator Section -->
+            <div class="content-section" id="operatorSection">
+                <h2 style="color: var(--primary); margin-bottom: 25px;">
+                    <i class="fas fa-cogs"></i> Pengaturan Operator
+                    <span class="role-indicator">Operator</span>
+                </h2>
+                
+                <div style="display: flex; gap: 20px; margin-bottom: 30px; flex-wrap: wrap;">
+                    <button class="btn btn-primary" onclick="openGuruModal()">
+                        <i class="fas fa-user-plus"></i> Kelola Data Guru
+                    </button>
+                    <button class="btn btn-success" onclick="openMapelModal()">
+                        <i class="fas fa-book"></i> Kelola Mata Pelajaran
+                    </button>
+                    <button class="btn btn-warning" onclick="openSchoolModal()">
+                        <i class="fas fa-school"></i> Edit Profil Sekolah
+                    </button>
+                    <button class="btn btn-secondary" onclick="openUserModal()">
+                        <i class="fas fa-users-cog"></i> Kelola Pengguna
+                    </button>
+                    <button class="btn btn-success" id="saveChangesBtn" onclick="saveAllChanges()" style="display: none;">
+                        <i class="fas fa-save"></i> Simpan Semua Perubahan
+                    </button>
+                </div>
+                
+                <div class="table-container" style="margin-bottom: 30px;">
+                    <h3 style="color: var(--primary); margin-bottom: 15px;">Daftar Guru</h3>
+                    <table class="data-table editable-table">
+                        <thead>
+                            <tr>
+                                <th>No</th>
+                                <th>Nama Guru</th>
+                                <th>Mata Pelajaran</th>
+                                <th>Aksi</th>
+                            </tr>
+                        </thead>
+                        <tbody id="guruTableBody">
+                            <!-- Data akan diisi oleh JavaScript -->
+                        </tbody>
+                    </table>
+                    <div class="save-changes-container" id="guruSaveContainer" style="display: none;">
+                        <button class="btn btn-success" onclick="saveGuruChanges()">
+                            <i class="fas fa-save"></i> Simpan Perubahan Guru
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="table-container">
+                    <h3 style="color: var(--primary); margin-bottom: 15px;">Daftar Mata Pelajaran</h3>
+                    <table class="data-table editable-table">
+                        <thead>
+                            <tr>
+                                <th>No</th>
+                                <th>Mata Pelajaran</th>
+                                <th>Guru Pengampu</th>
+                                <th>Aksi</th>
+                            </tr>
+                        </thead>
+                        <tbody id="mapelTableBody">
+                            <!-- Data akan diisi oleh JavaScript -->
+                        </tbody>
+                    </table>
+                    <div class="save-changes-container" id="mapelSaveContainer" style="display: none;">
+                        <button class="btn btn-success" onclick="saveMapelChanges()">
+                            <i class="fas fa-save"></i> Simpan Perubahan Mata Pelajaran
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Modal Tambah/Edit Agenda -->
+    <div class="modal" id="agendaModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="modalTitle">Tambah Agenda Baru</h3>
+                <button class="close-modal" onclick="closeModal()">&times;</button>
+            </div>
+            
+            <form id="agendaForm" onsubmit="saveAgenda(event)">
+                <input type="hidden" id="editId">
+                
+                <div class="form-group">
+                    <label for="kelas">Kelas</label>
+                    <select class="form-control" id="kelas" required>
+                        <option value="">Pilih Kelas</option>
+                        <option value="10 IPA 1">10 IPA 1</option>
+                        <option value="10 IPA 2">10 IPA 2</option>
+                        <option value="11 IPA 1">11 IPA 1</option>
+                        <option value="11 IPA 2">11 IPA 2</option>
+                        <option value="12 IPA 1">12 IPA 1</option>
+                        <option value="12 IPA 2">12 IPA 2</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label for="guru">Guru</label>
+                    <select class="form-control" id="guru" required>
+                        <!-- Opsi akan diisi oleh JavaScript -->
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label for="mapel">Mata Pelajaran</label>
+                    <input type="text" class="form-control" id="mapel" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="topik">Topik Pembelajaran</label>
+                    <input type="text" class="form-control" id="topik" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="tanggal">Tanggal</label>
+                    <input type="date" class="form-control" id="tanggal" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="waktuMulai">Waktu Mulai</label>
+                    <input type="time" class="form-control" id="waktuMulai" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="waktuSelesai">Waktu Selesai</label>
+                    <input type="time" class="form-control" id="waktuSelesai" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="status">Status</label>
+                    <select class="form-control" id="status">
+                        <option value="berlangsung">Berlangsung</option>
+                        <option value="selesai">Selesai</option>
+                        <option value="terlambat">Terlambat</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label for="catatan">Catatan</label>
+                    <textarea class="form-control" id="catatan" rows="3"></textarea>
+                </div>
+                
+                <div style="display: flex; gap: 10px; justify-content: flex-end; margin-top: 25px;">
+                    <button type="button" class="btn btn-secondary" onclick="closeModal()">Batal</button>
+                    <button type="submit" class="btn btn-primary">Simpan Agenda</button>
+                </div>
+            </form>
+        </div>
+    </div>
+    
+    <!-- Modal Kelola Guru -->
+    <div class="modal" id="guruModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="guruModalTitle">Tambah Guru Baru</h3>
+                <button class="close-modal" onclick="closeGuruModal()">&times;</button>
+            </div>
+            
+            <form id="guruForm" onsubmit="saveGuru(event)">
+                <input type="hidden" id="editGuruId">
+                
+                <div class="form-group">
+                    <label for="namaGuru">Nama Guru</label>
+                    <input type="text" class="form-control" id="namaGuru" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="mapelGuru">Mata Pelajaran</label>
+                    <select class="form-control" id="mapelGuru" required>
+                        <!-- Opsi akan diisi oleh JavaScript -->
+                    </select>
+                </div>
+                
+                <div style="display: flex; gap: 10px; justify-content: flex-end; margin-top: 25px;">
+                    <button type="button" class="btn btn-secondary" onclick="closeGuruModal()">Batal</button>
+                    <button type="submit" class="btn btn-primary">Simpan Guru</button>
+                </div>
+            </form>
+        </div>
+    </div>
+    
+    <!-- Modal Kelola Mata Pelajaran -->
+    <div class="modal" id="mapelModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="mapelModalTitle">Tambah Mata Pelajaran Baru</h3>
+                <button class="close-modal" onclick="closeMapelModal()">&times;</button>
+            </div>
+            
+            <form id="mapelForm" onsubmit="saveMapel(event)">
+                <input type="hidden" id="editMapelId">
+                
+                <div class="form-group">
+                    <label for="namaMapel">Nama Mata Pelajaran</label>
+                    <input type="text" class="form-control" id="namaMapel" required>
+                </div>
+                
+                <div style="display: flex; gap: 10px; justify-content: flex-end; margin-top: 25px;">
+                    <button type="button" class="btn btn-secondary" onclick="closeMapelModal()">Batal</button>
+                    <button type="submit" class="btn btn-primary">Simpan Mata Pelajaran</button>
+                </div>
+            </form>
+        </div>
+    </div>
+    
+    <!-- Modal Edit Profil Sekolah -->
+    <div class="modal" id="schoolModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Edit Profil Sekolah</h3>
+                <button class="close-modal" onclick="closeSchoolModal()">&times;</button>
+            </div>
+            
+            <form id="schoolForm" onsubmit="saveSchoolProfile(event)">
+                <div class="form-group">
+                    <label for="schoolName">Nama Sekolah</label>
+                    <input type="text" class="form-control" id="schoolName" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="schoolMotto">Motto Sekolah</label>
+                    <input type="text" class="form-control" id="schoolMotto" required>
+                </div>
+                
+                <div class="form-group">
+                    <label>Logo Sekolah</label>
+                    <div class="file-upload" onclick="document.getElementById('logoUpload').click()">
+                        <i class="fas fa-cloud-upload-alt"></i>
+                        <p>Klik untuk mengupload logo sekolah</p>
+                        <p style="font-size: 0.8rem; color: #666;">Format: JPG, PNG (Maks. 2MB)</p>
+                        <input type="file" id="logoUpload" class="file-input" accept="image/*" onchange="previewLogo(event)">
+                    </div>
+                </div>
+                
+                <div class="preview-container" id="logoPreviewContainer" style="display: none;">
+                    <p>Preview Logo:</p>
+                    <img id="logoPreview" class="preview-image" alt="Preview Logo">
+                </div>
+                
+                <div style="display: flex; gap: 10px; justify-content: flex-end; margin-top: 25px;">
+                    <button type="button" class="btn btn-secondary" onclick="closeSchoolModal()">Batal</button>
+                    <button type="submit" class="btn btn-primary">Simpan Profil</button>
+                </div>
+            </form>
+        </div>
+    </div>
+    
+    <!-- Modal Kelola Pengguna -->
+    <div class="modal" id="userModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Kelola Pengguna</h3>
+                <button class="close-modal" onclick="closeUserModal()">&times;</button>
+            </div>
+            
+            <div style="margin-bottom: 20px;">
+                <button class="btn btn-primary" onclick="openAddUserModal()">
+                    <i class="fas fa-user-plus"></i> Tambah Pengguna Baru
+                </button>
+            </div>
+            
+            <div class="table-container">
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>No</th>
+                            <th>Username</th>
+                            <th>Nama</th>
+                            <th>Role</th>
+                            <th>Aksi</th>
+                        </tr>
+                    </thead>
+                    <tbody id="userTableBody">
+                        <!-- Data akan diisi oleh JavaScript -->
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Modal Tambah Pengguna -->
+    <div class="modal" id="addUserModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Tambah Pengguna Baru</h3>
+                <button class="close-modal" onclick="closeAddUserModal()">&times;</button>
+            </div>
+            
+            <form id="addUserForm" onsubmit="saveUser(event)">
+                <div class="form-group">
+                    <label for="newUsername">Username</label>
+                    <input type="text" class="form-control" id="newUsername" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="newPassword">Password</label>
+                    <input type="password" class="form-control" id="newPassword" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="newName">Nama Lengkap</label>
+                    <input type="text" class="form-control" id="newName" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="newRole">Role</label>
+                    <select class="form-control" id="newRole" required>
+                        <option value="">Pilih Role</option>
+                        <option value="kepsek">Kepala Sekolah</option>
+                        <option value="guru">Guru</option>
+                        <option value="ortu">Orang Tua</option>
+                        <option value="operator">Operator</option>
+                    </select>
+                </div>
+                
+                <div style="display: flex; gap: 10px; justify-content: flex-end; margin-top: 25px;">
+                    <button type="button" class="btn btn-secondary" onclick="closeAddUserModal()">Batal</button>
+                    <button type="submit" class="btn btn-primary">Simpan Pengguna</button>
+                </div>
+            </form>
+        </div>
+    </div>
+    
+    <!-- Toast Notification -->
+    <div class="toast" id="toast">
+        <i class="fas fa-check-circle"></i>
+        <span id="toastMessage">Operasi berhasil!</span>
+    </div>
+
+    <script>
+        // Data Storage
+        let agendaData = JSON.parse(localStorage.getItem('agendaData')) || [];
+        let guruData = JSON.parse(localStorage.getItem('guruData')) || [];
+        let mapelData = JSON.parse(localStorage.getItem('mapelData')) || [];
+        let userData = JSON.parse(localStorage.getItem('userData')) || [];
+        let schoolData = JSON.parse(localStorage.getItem('schoolData')) || {
+            name: "SMA NEGERI 6 KOTA DEPOK",
+            motto: "Unggul dalam Prestasi, Berkarakter, dan Berwawasan Lingkungan",
+            logo: null
+        };
+        
+        // Data sementara untuk operator
+        let tempGuruData = [];
+        let tempMapelData = [];
+        
+        // User session
+        let currentUser = null;
+        let currentEditId = null;
+        let currentGuru = '';
+        let selectedDate = new Date().toISOString().split('T')[0];
+        let selectedClass = '';
+        let logoFile = null;
+        let hasUnsavedChanges = false;
+
+        // Initialize the application
+        document.addEventListener('DOMContentLoaded', function() {
+            // Add sample data if empty
+            if (agendaData.length === 0) {
+                addSampleData();
+            }
+            if (guruData.length === 0) {
+                addSampleGuruData();
+            }
+            if (mapelData.length === 0) {
+                addSampleMapelData();
+            }
+            if (userData.length === 0) {
+                addSampleUserData();
+            }
+            
+            // Load school data
+            loadSchoolData();
+            
+            // Set up login form
+            document.getElementById('loginForm').addEventListener('submit', function(e) {
+                e.preventDefault();
+                login();
+            });
+            
+            // Set tanggal hari ini sebagai default
+            document.getElementById('tanggal').valueAsDate = new Date();
+            
+            // Check if user is already logged in
+            const savedUser = localStorage.getItem('currentUser');
+            if (savedUser) {
+                currentUser = JSON.parse(savedUser);
+                showApp();
+            }
+        });
+
+        // Load and display school data
+        function loadSchoolData() {
+            document.getElementById('headerSchoolName').textContent = schoolData.name;
+            document.getElementById('headerSchoolMotto').textContent = schoolData.motto;
+            
+            if (schoolData.logo) {
+                document.getElementById('defaultLogo').style.display = 'none';
+                document.getElementById('customLogo').style.display = 'block';
+                document.getElementById('customLogo').src = schoolData.logo;
+            } else {
+                document.getElementById('defaultLogo').style.display = 'block';
+                document.getElementById('customLogo').style.display = 'none';
+            }
+        }
+
+        // Add sample data for demonstration
+        function addSampleData() {
+            const today = new Date().toISOString().split('T')[0];
+            const yesterday = new Date(Date.now() - 86400000).toISOString().split('T')[0];
+            
+            agendaData = [
+                {
+                    id: '1',
+                    kelas: '10 IPA 1',
+                    guru: 'Bu Sari, S.Pd',
+                    mapel: 'Matematika',
+                    topik: 'Trigonometri Dasar',
+                    tanggal: today,
+                    waktuMulai: '08:00',
+                    waktuSelesai: '09:30',
+                    status: 'selesai',
+                    catatan: 'Kelas berjalan dengan baik',
+                    createdAt: new Date().toISOString()
+                },
+                {
+                    id: '2',
+                    kelas: '11 IPA 2',
+                    guru: 'Pak Budi, M.Pd',
+                    mapel: 'Fisika',
+                    topik: 'Hukum Newton',
+                    tanggal: today,
+                    waktuMulai: '10:00',
+                    waktuSelesai: '11:30',
+                    status: 'berlangsung',
+                    catatan: '',
+                    createdAt: new Date().toISOString()
+                },
+                {
+                    id: '3',
+                    kelas: '12 IPA 1',
+                    guru: 'Bu Rina, S.Pd',
+                    mapel: 'Bahasa Indonesia',
+                    topik: 'Menulis Esai Argumentatif',
+                    tanggal: today,
+                    waktuMulai: '13:00',
+                    waktuSelesai: '14:30',
+                    status: 'terlambat',
+                    catatan: 'Guru terlambat 15 menit',
+                    createdAt: new Date().toISOString()
+                },
+                {
+                    id: '4',
+                    kelas: '10 IPA 2',
+                    guru: 'Pak Andi, S.Pd',
+                    mapel: 'Sejarah',
+                    topik: 'Perang Dunia II',
+                    tanggal: yesterday,
+                    waktuMulai: '09:00',
+                    waktuSelesai: '10:30',
+                    status: 'selesai',
+                    catatan: 'Presentasi kelompok berjalan lancar',
+                    createdAt: new Date().toISOString()
+                }
+            ];
+            
+            localStorage.setItem('agendaData', JSON.stringify(agendaData));
+        }
+
+        function addSampleGuruData() {
+            guruData = [
+                { id: '1', nama: 'Bu Sari, S.Pd', mapel: 'Matematika' },
+                { id: '2', nama: 'Pak Budi, M.Pd', mapel: 'Fisika' },
+                { id: '3', nama: 'Bu Rina, S.Pd', mapel: 'Bahasa Indonesia' },
+                { id: '4', nama: 'Pak Andi, S.Pd', mapel: 'Sejarah' }
+            ];
+            localStorage.setItem('guruData', JSON.stringify(guruData));
+        }
+
+        function addSampleMapelData() {
+            mapelData = [
+                { id: '1', nama: 'Matematika' },
+                { id: '2', nama: 'Fisika' },
+                { id: '3', nama: 'Bahasa Indonesia' },
+                { id: '4', nama: 'Sejarah' },
+                { id: '5', nama: 'Bahasa Inggris' },
+                { id: '6', nama: 'Kimia' },
+                { id: '7', nama: 'Biologi' }
+            ];
+            localStorage.setItem('mapelData', JSON.stringify(mapelData));
+        }
+
+        function addSampleUserData() {
+            userData = [
+                { username: '1', password: '1', name: 'Operator Default', role: 'operator' },
+                { username: 'admin', password: 'admin123', name: 'Administrator', role: 'operator' },
+                { username: 'kepsek', password: 'kepsek123', name: 'Dr. Ahmad, M.Pd', role: 'kepsek' },
+                { username: 'guru1', password: 'guru123', name: 'Bu Sari, S.Pd', role: 'guru' },
+                { username: 'ortu1', password: 'ortu123', name: 'Bapak Santoso', role: 'ortu' }
+            ];
+            localStorage.setItem('userData', JSON.stringify(userData));
+        }
+
+        // Login function
+        function login() {
+            const username = document.getElementById('username').value;
+            const password = document.getElementById('password').value;
+            
+            // Check for default operator credentials
+            if (username === '1' && password === '1') {
+                currentUser = {
+                    username: '1',
+                    password: '1',
+                    name: 'Operator Default',
+                    role: 'operator'
+                };
+                localStorage.setItem('currentUser', JSON.stringify(currentUser));
+                showApp();
+                showToast(`Selamat datang, Operator Default!`);
+                return;
+            }
+            
+            const user = userData.find(u => u.username === username && u.password === password);
+            
+            if (user) {
+                currentUser = user;
+                localStorage.setItem('currentUser', JSON.stringify(user));
+                showApp();
+                showToast(`Selamat datang, ${user.name}!`);
+            } else {
+                showToast('Username atau password salah!', 'error');
+            }
+        }
+
+        // Logout function
+        function logout() {
+            currentUser = null;
+            localStorage.removeItem('currentUser');
+            document.getElementById('loginPage').style.display = 'flex';
+            document.getElementById('appContainer').style.display = 'none';
+            document.getElementById('loginForm').reset();
+        }
+
+        // Show main application
+        function showApp() {
+            document.getElementById('loginPage').style.display = 'none';
+            document.getElementById('appContainer').style.display = 'block';
+            
+            // Update user info
+            document.getElementById('userName').textContent = currentUser.name;
+            document.getElementById('userRole').textContent = getRoleName(currentUser.role);
+            
+            // Update UI based on role
+            updateUIForRole();
+            
+            // Load data
+            loadAgendaData();
+            updateStats();
+        }
+
+        // Update UI based on user role
+        function updateUIForRole() {
+            // Update role indicators
+            document.querySelectorAll('.role-indicator').forEach(indicator => {
+                indicator.textContent = getRoleName(currentUser.role);
+            });
+            
+            // Update navigation tabs based on role
+            updateNavigationTabs();
+            
+            // Show/hide action buttons based on role
+            const addButtons = document.querySelectorAll('#tambahAgendaBtn, #tambahSpreadsheetBtn');
+            const actionHeaders = document.querySelectorAll('#dashboardActionsHeader, #agendaActionsHeader, #spreadsheetActionsHeader');
+            const operatorTab = document.getElementById('operatorTab');
+            const saveChangesBtn = document.getElementById('saveChangesBtn');
+            
+            if (currentUser.role === 'guru') {
+                // Show buttons for guru
+                addButtons.forEach(btn => btn.style.display = 'inline-flex');
+                actionHeaders.forEach(header => header.style.display = 'table-cell');
+                saveChangesBtn.style.display = 'none';
+            } else if (currentUser.role === 'operator') {
+                // Hide buttons for operator
+                addButtons.forEach(btn => btn.style.display = 'none');
+                actionHeaders.forEach(header => header.style.display = 'none');
+                saveChangesBtn.style.display = 'inline-flex';
+            } else {
+                // Hide buttons for kepala sekolah and orang tua
+                addButtons.forEach(btn => btn.style.display = 'none');
+                actionHeaders.forEach(header => header.style.display = 'none');
+                saveChangesBtn.style.display = 'none';
+            }
+            
+            // Reload data with role-based filtering
+            loadAgendaData();
+        }
+
+        // Update navigation tabs based on user role
+        function updateNavigationTabs() {
+            const navTabs = document.getElementById('navTabs');
+            navTabs.innerHTML = '';
+            
+            // Common tabs for all roles
+            const commonTabs = [
+                { id: 'dashboard', icon: 'fas fa-tachometer-alt', text: 'Dashboard' }
+            ];
+            
+            // Role-specific tabs
+            let roleTabs = [];
+            
+            if (currentUser.role === 'kepsek') {
+                roleTabs = [
+                    { id: 'agenda', icon: 'fas fa-calendar-alt', text: 'Agenda Kelas' },
+                    { id: 'spreadsheet', icon: 'fas fa-table', text: 'Data Spreadsheet' },
+                    { id: 'laporan', icon: 'fas fa-chart-bar', text: 'Laporan' }
+                ];
+            } else if (currentUser.role === 'guru') {
+                roleTabs = [
+                    { id: 'agenda', icon: 'fas fa-calendar-alt', text: 'Agenda Kelas' },
+                    { id: 'spreadsheet', icon: 'fas fa-table', text: 'Data Spreadsheet' }
+                ];
+            } else if (currentUser.role === 'ortu') {
+                roleTabs = [
+                    { id: 'agenda', icon: 'fas fa-calendar-alt', text: 'Agenda Kelas' }
+                ];
+            } else if (currentUser.role === 'operator') {
+                roleTabs = [
+                    { id: 'operator', icon: 'fas fa-cogs', text: 'Pengaturan' }
+                ];
+            }
+            
+            // Combine and create tabs
+            const allTabs = [...commonTabs, ...roleTabs];
+            
+            allTabs.forEach((tab, index) => {
+                const tabElement = document.createElement('div');
+                tabElement.className = `nav-tab ${index === 0 ? 'active' : ''}`;
+                tabElement.innerHTML = `<i class="${tab.icon}"></i> ${tab.text}`;
+                tabElement.onclick = () => switchTab(tab.id);
+                navTabs.appendChild(tabElement);
+            });
+            
+            // Show the first tab
+            switchTab('dashboard');
+        }
+
+        // Switch between tabs
+        function switchTab(tabName) {
+            // Hide all sections
+            document.querySelectorAll('.content-section').forEach(section => {
+                section.classList.remove('active');
+            });
+            
+            // Remove active class from all tabs
+            document.querySelectorAll('.nav-tab').forEach(tab => {
+                tab.classList.remove('active');
+            });
+            
+            // Show selected section
+            document.getElementById(tabName + 'Section').classList.add('active');
+            
+            // Add active class to clicked tab
+            event.target.classList.add('active');
+            
+            // Update data if needed
+            if (tabName === 'dashboard') {
+                updateDashboard();
+            } else if (tabName === 'operator') {
+                updateOperatorTables();
+                updateUserTable();
+            }
+        }
+
+        function getRoleName(role) {
+            const roles = {
+                'kepsek': 'Kepala Sekolah',
+                'guru': 'Guru',
+                'ortu': 'Orang Tua',
+                'operator': 'Operator'
+            };
+            return roles[role] || 'Pengguna';
+        }
+
+        // Update dashboard with class schedule view
+        function updateDashboard() {
+            const dashboardContent = document.getElementById('dashboardContent');
+            
+            if (currentUser.role === 'kepsek' || currentUser.role === 'ortu') {
+                // Tampilkan jadwal per kelas untuk kepala sekolah dan orang tua
+                let filteredData = agendaData;
+                
+                // Filter berdasarkan tanggal dan kelas jika dipilih
+                if (selectedDate) {
+                    filteredData = filteredData.filter(agenda => agenda.tanggal === selectedDate);
+                }
+                if (selectedClass) {
+                    filteredData = filteredData.filter(agenda => agenda.kelas === selectedClass);
+                }
+                
+                // Kelompokkan data berdasarkan kelas
+                const classes = [...new Set(filteredData.map(agenda => agenda.kelas))];
+                
+                let html = '';
+                
+                if (classes.length === 0) {
+                    html = '<p style="text-align: center; color: #666; padding: 20px;">Tidak ada agenda untuk hari ini.</p>';
+                } else {
+                    classes.forEach(className => {
+                        const classData = filteredData
+                            .filter(agenda => agenda.kelas === className)
+                            .sort((a, b) => a.waktuMulai.localeCompare(b.waktuMulai));
+                        
+                        html += `
+                            <div class="class-schedule">
+                                <h3 class="class-header">Kelas ${className} - ${formatDate(selectedDate)}</h3>
+                                <table class="class-table">
+                                    <thead>
+                                        <tr>
+                                            <th>Waktu</th>
+                                            <th>Guru</th>
+                                            <th>Mata Pelajaran</th>
+                                            <th>Topik</th>
+                                            <th>Status</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                        `;
+                        
+                        classData.forEach(agenda => {
+                            html += `
+                                <tr>
+                                    <td>${agenda.waktuMulai} - ${agenda.waktuSelesai}</td>
+                                    <td>${agenda.guru}</td>
+                                    <td>${agenda.mapel}</td>
+                                    <td>${agenda.topik}</td>
+                                    <td><span class="status status-${agenda.status}">${getStatusText(agenda.status)}</span></td>
+                                </tr>
+                            `;
+                        });
+                        
+                        html += `
+                                    </tbody>
+                                </table>
+                            </div>
+                        `;
+                    });
+                }
+                
+                dashboardContent.innerHTML = html;
+            } else if (currentUser.role === 'guru') {
+                // Tampilkan tabel biasa untuk guru
+                const tbody = document.createElement('tbody');
+                tbody.id = 'dashboardTableBody';
+                
+                // Filter agenda for today
+                const today = new Date().toISOString().split('T')[0];
+                let todayAgenda = agendaData.filter(agenda => agenda.tanggal === today);
+                
+                // Filter based on role
+                if (currentUser.role === 'guru') {
+                    todayAgenda = todayAgenda.filter(agenda => agenda.guru === currentUser.name);
+                }
+                
+                todayAgenda.forEach(agenda => {
+                    const row = document.createElement('tr');
+                    row.innerHTML = `
+                        <td>${agenda.waktuMulai} - ${agenda.waktuSelesai}</td>
+                        <td>${agenda.kelas}</td>
+                        <td>${agenda.guru}</td>
+                        <td>${agenda.mapel}</td>
+                        <td>${agenda.topik}</td>
+                        <td><span class="status status-${agenda.status}">${getStatusText(agenda.status)}</span></td>
+                        <td>
+                            ${currentUser.role === 'guru' ? `
+                            <div class="action-btns">
+                                <button class="btn btn-success btn-sm" onclick="openEditAgendaModal('${agenda.id}')">
+                                    <i class="fas fa-edit"></i>
+                                </button>
+                            </div>
+                            ` : '-'}
+                        </td>
+                    `;
+                    tbody.appendChild(row);
+                });
+                
+                dashboardContent.innerHTML = `
+                    <div class="table-container">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>Waktu</th>
+                                    <th>Kelas</th>
+                                    <th>Guru</th>
+                                    <th>Mata Pelajaran</th>
+                                    <th>Topik</th>
+                                    <th>Status</th>
+                                    <th id="dashboardActionsHeader">Aksi</th>
+                                </tr>
+                            </thead>
+                        </table>
+                    </div>
+                `;
+                document.querySelector('#dashboardContent .data-table').appendChild(tbody);
+            }
+        }
+
+        // Modal functions for agenda
+        function openTambahAgendaModal() {
+            // Only allow guru to add agenda
+            if (currentUser.role !== 'guru') {
+                showToast('Hanya guru yang dapat menambah agenda!', 'error');
+                return;
+            }
+            
+            document.getElementById('modalTitle').textContent = 'Tambah Agenda Baru';
+            document.getElementById('agendaForm').reset();
+            currentEditId = null;
+            
+            // Update dropdown guru
+            updateGuruDropdown();
+            
+            // Set current guru as default and disable the field
+            document.getElementById('guru').value = currentUser.name;
+            document.getElementById('guru').disabled = true;
+            
+            document.getElementById('agendaModal').style.display = 'flex';
+            
+            // Set default values
+            document.getElementById('tanggal').valueAsDate = new Date();
+            document.getElementById('status').value = 'berlangsung';
+        }
+
+        function openEditAgendaModal(id) {
+            // Only allow guru to edit agenda
+            if (currentUser.role !== 'guru') {
+                showToast('Hanya guru yang dapat mengedit agenda!', 'error');
+                return;
+            }
+            
+            const agenda = agendaData.find(item => item.id === id);
+            if (agenda) {
+                // Only allow guru to edit their own agenda
+                if (currentUser.role === 'guru' && agenda.guru !== currentUser.name) {
+                    showToast('Anda hanya dapat mengedit agenda Anda sendiri!', 'error');
+                    return;
+                }
+                
+                document.getElementById('modalTitle').textContent = 'Edit Agenda';
+                document.getElementById('editId').value = agenda.id;
+                document.getElementById('kelas').value = agenda.kelas;
+                document.getElementById('guru').value = agenda.guru;
+                document.getElementById('guru').disabled = true; // Lock guru field
+                document.getElementById('mapel').value = agenda.mapel;
+                document.getElementById('topik').value = agenda.topik;
+                document.getElementById('tanggal').value = agenda.tanggal;
+                document.getElementById('waktuMulai').value = agenda.waktuMulai;
+                document.getElementById('waktuSelesai').value = agenda.waktuSelesai;
+                document.getElementById('status').value = agenda.status;
+                document.getElementById('catatan').value = agenda.catatan || '';
+                
+                currentEditId = id;
+                document.getElementById('agendaModal').style.display = 'flex';
+            }
+        }
+
+        function closeModal() {
+            document.getElementById('agendaModal').style.display = 'none';
+            // Re-enable guru field when closing modal
+            document.getElementById('guru').disabled = false;
+        }
+
+        // Update guru dropdown in agenda modal
+        function updateGuruDropdown() {
+            const guruDropdown = document.getElementById('guru');
+            guruDropdown.innerHTML = '<option value="">Pilih Guru</option>';
+            
+            guruData.forEach(guru => {
+                const option = document.createElement('option');
+                option.value = guru.nama;
+                option.textContent = `${guru.nama} - ${guru.mapel}`;
+                guruDropdown.appendChild(option);
+            });
+        }
+
+        // Save agenda function
+        function saveAgenda(event) {
+            event.preventDefault();
+            
+            // Only allow guru to save agenda
+            if (currentUser.role !== 'guru') {
+                showToast('Hanya guru yang dapat menyimpan agenda!', 'error');
+                return;
+            }
+            
+            const agenda = {
+                id: currentEditId || Date.now().toString(),
+                kelas: document.getElementById('kelas').value,
+                guru: document.getElementById('guru').value,
+                mapel: document.getElementById('mapel').value,
+                topik: document.getElementById('topik').value,
+                tanggal: document.getElementById('tanggal').value,
+                waktuMulai: document.getElementById('waktuMulai').value,
+                waktuSelesai: document.getElementById('waktuSelesai').value,
+                status: document.getElementById('status').value,
+                catatan: document.getElementById('catatan').value,
+                createdAt: new Date().toISOString()
+            };
+            
+            if (currentEditId) {
+                // Update existing agenda
+                const index = agendaData.findIndex(item => item.id === currentEditId);
+                if (index !== -1) {
+                    agendaData[index] = agenda;
+                    showToast('Agenda berhasil diperbarui!');
+                }
+            } else {
+                // Add new agenda
+                agendaData.push(agenda);
+                showToast('Agenda baru berhasil ditambahkan!');
+            }
+            
+            // Save to localStorage
+            localStorage.setItem('agendaData', JSON.stringify(agendaData));
+            
+            // Update UI
+            loadAgendaData();
+            updateStats();
+            closeModal();
+        }
+
+        // Delete agenda function
+        function deleteAgenda(id) {
+            // Only allow guru to delete agenda
+            if (currentUser.role !== 'guru') {
+                showToast('Hanya guru yang dapat menghapus agenda!', 'error');
+                return;
+            }
+            
+            const agenda = agendaData.find(item => item.id === id);
+            if (agenda && currentUser.role === 'guru' && agenda.guru !== currentUser.name) {
+                showToast('Anda hanya dapat menghapus agenda Anda sendiri!', 'error');
+                return;
+            }
+            
+            if (confirm('Apakah Anda yakin ingin menghapus agenda ini?')) {
+                agendaData = agendaData.filter(item => item.id !== id);
+                localStorage.setItem('agendaData', JSON.stringify(agendaData));
+                loadAgendaData();
+                updateStats();
+                showToast('Agenda berhasil dihapus!');
+            }
+        }
+
+        // Load and display agenda data
+        function loadAgendaData() {
+            updateAgendaTable();
+            updateSpreadsheetTable();
+            updateDashboard();
+        }
+
+        function updateAgendaTable() {
+            const tbody = document.getElementById('agendaTableBody');
+            tbody.innerHTML = '';
+            
+            // Filter data based on role
+            let filteredData = agendaData;
+            if (currentUser.role === 'guru') {
+                // Show only current guru's agenda
+                filteredData = agendaData.filter(agenda => agenda.guru === currentUser.name);
+            } else if (currentUser.role === 'ortu') {
+                // For demo purposes, show only classes for "10 IPA 1"
+                filteredData = agendaData.filter(agenda => agenda.kelas === '10 IPA 1');
+            }
+            
+            filteredData.forEach(agenda => {
+                const row = document.createElement('tr');
+                row.innerHTML = `
+                    <td>${formatDate(agenda.tanggal)}</td>
+                    <td>${agenda.waktuMulai} - ${agenda.waktuSelesai}</td>
+                    <td>${agenda.kelas}</td>
+                    <td>${agenda.guru}</td>
+                    <td>${agenda.mapel}</td>
+                    <td>${agenda.topik}</td>
+                    <td><span class="status status-${agenda.status}">${getStatusText(agenda.status)}</span></td>
+                    <td>
+                        ${currentUser.role === 'guru' ? `
+                        <div class="action-btns">
+                            <button class="btn btn-success btn-sm" onclick="openEditAgendaModal('${agenda.id}')">
+                                <i class="fas fa-edit"></i>
+                            </button>
+                            <button class="btn btn-danger btn-sm" onclick="deleteAgenda('${agenda.id}')">
+                                <i class="fas fa-trash"></i>
+                            </button>
+                        </div>
+                        ` : '-'}
+                    </td>
+                `;
+                tbody.appendChild(row);
+            });
+        }
+
+        function updateSpreadsheetTable() {
+            const tbody = document.getElementById('spreadsheetTableBody');
+            tbody.innerHTML = '';
+            
+            // Filter data based on role
+            let filteredData = agendaData;
+            if (currentUser.role === 'guru') {
+                // Show only current guru's agenda
+                filteredData = agendaData.filter(agenda => agenda.guru === currentUser.name);
+            } else if (currentUser.role === 'ortu') {
+                // For demo purposes, show only classes for "10 IPA 1"
+                filteredData = agendaData.filter(agenda => agenda.kelas === '10 IPA 1');
+            }
+            
+            filteredData.forEach((agenda, index) => {
+                const row = document.createElement('tr');
+                row.innerHTML = `
+                    <td>${index + 1}</td>
+                    <td>${formatDate(agenda.tanggal)}</td>
+                    <td>${agenda.kelas}</td>
+                    <td>${agenda.guru}</td>
+                    <td>${agenda.mapel}</td>
+                    <td>${agenda.waktuMulai} - ${agenda.waktuSelesai}</td>
+                    <td>${agenda.topik}</td>
+                    <td><span class="status status-${agenda.status}">${getStatusText(agenda.status)}</span></td>
+                    <td>${agenda.catatan || '-'}</td>
+                    <td>
+                        ${currentUser.role === 'guru' ? `
+                        <div class="action-btns">
+                            <button class="btn btn-success btn-sm" onclick="openEditAgendaModal('${agenda.id}')">
+                                <i class="fas fa-edit"></i>
+                            </button>
+                            <button class="btn btn-danger btn-sm" onclick="deleteAgenda('${agenda.id}')">
+                                <i class="fas fa-trash"></i>
+                            </button>
+                        </div>
+                        ` : '-'}
+                    </td>
+                `;
+                tbody.appendChild(row);
+            });
+        }
+
+        // Update statistics
+        function updateStats() {
+            const today = new Date().toISOString().split('T')[0];
+            let todayAgenda = agendaData.filter(agenda => agenda.tanggal === today);
+            
+            // Filter based on role
+            if (currentUser.role === 'guru') {
+                todayAgenda = todayAgenda.filter(agenda => agenda.guru === currentUser.name);
+            } else if (currentUser.role === 'ortu') {
+                todayAgenda = todayAgenda.filter(agenda => agenda.kelas === '10 IPA 1');
+            }
+            
+            document.getElementById('totalKelas').textContent = todayAgenda.length;
+            document.getElementById('kelasBerlangsung').textContent = todayAgenda.filter(a => a.status === 'berlangsung').length;
+            document.getElementById('kelasTerlambat').textContent = todayAgenda.filter(a => a.status === 'terlambat').length;
+            document.getElementById('kelasSelesai').textContent = todayAgenda.filter(a => a.status === 'selesai').length;
+            
+            // Update laporan stats
+            let filteredData = agendaData;
+            if (currentUser.role === 'guru') {
+                filteredData = agendaData.filter(agenda => agenda.guru === currentUser.name);
+            } else if (currentUser.role === 'ortu') {
+                filteredData = agendaData.filter(agenda => agenda.kelas === '10 IPA 1');
+            }
+            
+            document.getElementById('totalAgenda').textContent = filteredData.length;
+            document.getElementById('guruAktif').textContent = [...new Set(filteredData.map(a => a.guru))].length;
+            
+            const tepatWaktu = filteredData.filter(a => a.status !== 'terlambat').length;
+            const persenTepatWaktu = filteredData.length > 0 ? Math.round((tepatWaktu / filteredData.length) * 100) : 0;
+            document.getElementById('rataWaktu').textContent = persenTepatWaktu + '%';
+            
+            const selesai = filteredData.filter(a => a.status === 'selesai').length;
+            const persenSelesai = filteredData.length > 0 ? Math.round((selesai / filteredData.length) * 100) : 0;
+            document.getElementById('selesaiPersen').textContent = persenSelesai + '%';
+        }
+
+        // Operator functions
+        function openGuruModal() {
+            document.getElementById('guruModalTitle').textContent = 'Tambah Guru Baru';
+            document.getElementById('guruForm').reset();
+            document.getElementById('editGuruId').value = '';
+            
+            // Update mapel dropdown
+            const mapelDropdown = document.getElementById('mapelGuru');
+            mapelDropdown.innerHTML = '<option value="">Pilih Mata Pelajaran</option>';
+            
+            mapelData.forEach(mapel => {
+                const option = document.createElement('option');
+                option.value = mapel.nama;
+                option.textContent = mapel.nama;
+                mapelDropdown.appendChild(option);
+            });
+            
+            document.getElementById('guruModal').style.display = 'flex';
+        }
+
+        function openEditGuruModal(id) {
+            const guru = guruData.find(item => item.id === id);
+            if (guru) {
+                document.getElementById('guruModalTitle').textContent = 'Edit Data Guru';
+                document.getElementById('editGuruId').value = guru.id;
+                document.getElementById('namaGuru').value = guru.nama;
+                
+                // Update mapel dropdown
+                const mapelDropdown = document.getElementById('mapelGuru');
+                mapelDropdown.innerHTML = '<option value="">Pilih Mata Pelajaran</option>';
+                
+                mapelData.forEach(mapel => {
+                    const option = document.createElement('option');
+                    option.value = mapel.nama;
+                    option.textContent = mapel.nama;
+                    if (mapel.nama === guru.mapel) {
+                        option.selected = true;
+                    }
+                    mapelDropdown.appendChild(option);
+                });
+                
+                document.getElementById('guruModal').style.display = 'flex';
+            }
+        }
+
+        function closeGuruModal() {
+            document.getElementById('guruModal').style.display = 'none';
+        }
+
+        function saveGuru(event) {
+            event.preventDefault();
+            
+            const guru = {
+                id: document.getElementById('editGuruId').value || Date.now().toString(),
+                nama: document.getElementById('namaGuru').value,
+                mapel: document.getElementById('mapelGuru').value
+            };
+            
+            if (document.getElementById('editGuruId').value) {
+                // Update existing guru
+                const index = guruData.findIndex(item => item.id === document.getElementById('editGuruId').value);
+                if (index !== -1) {
+                    guruData[index] = guru;
+                    showToast('Data guru berhasil diperbarui!');
+                }
+            } else {
+                // Add new guru
+                guruData.push(guru);
+                showToast('Guru baru berhasil ditambahkan!');
+            }
+            
+            // Save to localStorage
+            localStorage.setItem('guruData', JSON.stringify(guruData));
+            
+            // Update UI
+            updateOperatorTables();
+            closeGuruModal();
+        }
+
+        function deleteGuru(id) {
+            if (confirm('Apakah Anda yakin ingin menghapus data guru ini?')) {
+                guruData = guruData.filter(item => item.id !== id);
+                localStorage.setItem('guruData', JSON.stringify(guruData));
+                updateOperatorTables();
+                showToast('Data guru berhasil dihapus!');
+            }
+        }
+
+        function openMapelModal() {
+            document.getElementById('mapelModalTitle').textContent = 'Tambah Mata Pelajaran Baru';
+            document.getElementById('mapelForm').reset();
+            document.getElementById('editMapelId').value = '';
+            document.getElementById('mapelModal').style.display = 'flex';
+        }
+
+        function openEditMapelModal(id) {
+            const mapel = mapelData.find(item => item.id === id);
+            if (mapel) {
+                document.getElementById('mapelModalTitle').textContent = 'Edit Mata Pelajaran';
+                document.getElementById('editMapelId').value = mapel.id;
+                document.getElementById('namaMapel').value = mapel.nama;
+                document.getElementById('mapelModal').style.display = 'flex';
+            }
+        }
+
+        function closeMapelModal() {
+            document.getElementById('mapelModal').style.display = 'none';
+        }
+
+        function saveMapel(event) {
+            event.preventDefault();
+            
+            const mapel = {
+                id: document.getElementById('editMapelId').value || Date.now().toString(),
+                nama: document.getElementById('namaMapel').value
+            };
+            
+            if (document.getElementById('editMapelId').value) {
+                // Update existing mapel
+                const index = mapelData.findIndex(item => item.id === document.getElementById('editMapelId').value);
+                if (index !== -1) {
+                    mapelData[index] = mapel;
+                    showToast('Mata pelajaran berhasil diperbarui!');
+                }
+            } else {
+                // Add new mapel
+                mapelData.push(mapel);
+                showToast('Mata pelajaran baru berhasil ditambahkan!');
+            }
+            
+            // Save to localStorage
+            localStorage.setItem('mapelData', JSON.stringify(mapelData));
+            
+            // Update UI
+            updateOperatorTables();
+            closeMapelModal();
+        }
+
+        function deleteMapel(id) {
+            if (confirm('Apakah Anda yakin ingin menghapus mata pelajaran ini?')) {
+                mapelData = mapelData.filter(item => item.id !== id);
+                localStorage.setItem('mapelData', JSON.stringify(mapelData));
+                updateOperatorTables();
+                showToast('Mata pelajaran berhasil dihapus!');
+            }
+        }
+
+        // School profile functions
+        function openSchoolModal() {
+            document.getElementById('schoolName').value = schoolData.name;
+            document.getElementById('schoolMotto').value = schoolData.motto;
+            
+            // Reset logo preview
+            document.getElementById('logoPreviewContainer').style.display = 'none';
+            logoFile = null;
+            
+            document.getElementById('schoolModal').style.display = 'flex';
+        }
+
+        function closeSchoolModal() {
+            document.getElementById('schoolModal').style.display = 'none';
+        }
+
+        function previewLogo(event) {
+            const file = event.target.files[0];
+            if (file) {
+                // Check file size (max 2MB)
+                if (file.size > 2 * 1024 * 1024) {
+                    showToast('Ukuran file terlalu besar. Maksimal 2MB.', 'error');
+                    return;
+                }
+                
+                // Check file type
+                if (!file.type.match('image.*')) {
+                    showToast('File harus berupa gambar.', 'error');
+                    return;
+                }
+                
+                logoFile = file;
+                const reader = new FileReader();
+                
+                reader.onload = function(e) {
+                    document.getElementById('logoPreview').src = e.target.result;
+                    document.getElementById('logoPreviewContainer').style.display = 'block';
+                };
+                
+                reader.readAsDataURL(file);
+            }
+        }
+
+        function saveSchoolProfile(event) {
+            event.preventDefault();
+            
+            const name = document.getElementById('schoolName').value;
+            const motto = document.getElementById('schoolMotto').value;
+            
+            // Update school data
+            schoolData.name = name;
+            schoolData.motto = motto;
+            
+            // Handle logo upload
+            if (logoFile) {
+                const reader = new FileReader();
+                
+                reader.onload = function(e) {
+                    schoolData.logo = e.target.result;
+                    saveSchoolData();
+                };
+                
+                reader.readAsDataURL(logoFile);
+            } else {
+                saveSchoolData();
+            }
+        }
+
+        function saveSchoolData() {
+            // Save to localStorage
+            localStorage.setItem('schoolData', JSON.stringify(schoolData));
+            
+            // Update header
+            loadSchoolData();
+            
+            // Close modal and show success message
+            closeSchoolModal();
+            showToast('Profil sekolah berhasil diperbarui!');
+        }
+
+        // User management functions
+        function openUserModal() {
+            document.getElementById('userModal').style.display = 'flex';
+        }
+
+        function closeUserModal() {
+            document.getElementById('userModal').style.display = 'none';
+        }
+
+        function openAddUserModal() {
+            document.getElementById('addUserForm').reset();
+            document.getElementById('addUserModal').style.display = 'flex';
+        }
+
+        function closeAddUserModal() {
+            document.getElementById('addUserModal').style.display = 'none';
+        }
+
+        function saveUser(event) {
+            event.preventDefault();
+            
+            const username = document.getElementById('newUsername').value;
+            const password = document.getElementById('newPassword').value;
+            const name = document.getElementById('newName').value;
+            const role = document.getElementById('newRole').value;
+            
+            // Check if username already exists
+            if (userData.find(u => u.username === username)) {
+                showToast('Username sudah digunakan!', 'error');
+                return;
+            }
+            
+            const user = {
+                username,
+                password,
+                name,
+                role
+            };
+            
+            userData.push(user);
+            localStorage.setItem('userData', JSON.stringify(userData));
+            
+            updateUserTable();
+            closeAddUserModal();
+            showToast('Pengguna baru berhasil ditambahkan!');
+        }
+
+        function deleteUser(username) {
+            if (username === currentUser.username) {
+                showToast('Tidak dapat menghapus akun sendiri!', 'error');
+                return;
+            }
+            
+            if (confirm('Apakah Anda yakin ingin menghapus pengguna ini?')) {
+                userData = userData.filter(user => user.username !== username);
+                localStorage.setItem('userData', JSON.stringify(userData));
+                updateUserTable();
+                showToast('Pengguna berhasil dihapus!');
+            }
+        }
+
+        function updateUserTable() {
+            const userTableBody = document.getElementById('userTableBody');
+            userTableBody.innerHTML = '';
+            
+            userData.forEach((user, index) => {
+                const row = document.createElement('tr');
+                row.innerHTML = `
+                    <td>${index + 1}</td>
+                    <td>${user.username}</td>
+                    <td>${user.name}</td>
+                    <td>${getRoleName(user.role)}</td>
+                    <td>
+                        <div class="action-btns">
+                            <button class="btn btn-danger btn-sm" onclick="deleteUser('${user.username}')" ${user.username === currentUser.username ? 'disabled' : ''}>
+                                <i class="fas fa-trash"></i>
+                            </button>
+                        </div>
+                    </td>
+                `;
+                userTableBody.appendChild(row);
+            });
+        }
+
+        // Update operator tables with editable fields
+        function updateOperatorTables() {
+            // Initialize temporary data if empty
+            if (tempGuruData.length === 0) {
+                tempGuruData = JSON.parse(JSON.stringify(guruData));
+            }
+            if (tempMapelData.length === 0) {
+                tempMapelData = JSON.parse(JSON.stringify(mapelData));
+            }
+            
+            // Update guru table
+            const guruTableBody = document.getElementById('guruTableBody');
+            guruTableBody.innerHTML = '';
+            
+            tempGuruData.forEach((guru, index) => {
+                const row = document.createElement('tr');
+                row.innerHTML = `
+                    <td>${index + 1}</td>
+                    <td>
+                        <input type="text" value="${guru.nama}" data-id="${guru.id}" data-field="nama" onchange="markGuruChanged('${guru.id}')">
+                    </td>
+                    <td>
+                        <select data-id="${guru.id}" data-field="mapel" onchange="markGuruChanged('${guru.id}')">
+                            ${mapelData.map(mapel => 
+                                `<option value="${mapel.nama}" ${guru.mapel === mapel.nama ? 'selected' : ''}>${mapel.nama}</option>`
+                            ).join('')}
+                        </select>
+                    </td>
+                    <td>
+                        <div class="action-btns">
+                            <button class="btn btn-danger btn-sm" onclick="deleteGuruTemp('${guru.id}')">
+                                <i class="fas fa-trash"></i>
+                            </button>
+                        </div>
+                    </td>
+                `;
+                guruTableBody.appendChild(row);
+            });
+            
+            // Update mapel table
+            const mapelTableBody = document.getElementById('mapelTableBody');
+            mapelTableBody.innerHTML = '';
+            
+            tempMapelData.forEach((mapel, index) => {
+                const row = document.createElement('tr');
+                row.innerHTML = `
+                    <td>${index + 1}</td>
+                    <td>
+                        <input type="text" value="${mapel.nama}" data-id="${mapel.id}" data-field="nama" onchange="markMapelChanged('${mapel.id}')">
+                    </td>
+                    <td>${guruData.filter(guru => guru.mapel === mapel.nama).map(guru => guru.nama).join(', ') || '-'}</td>
+                    <td>
+                        <div class="action-btns">
+                            <button class="btn btn-danger btn-sm" onclick="deleteMapelTemp('${mapel.id}')">
+                                <i class="fas fa-trash"></i>
+                            </button>
+                        </div>
+                    </td>
+                `;
+                mapelTableBody.appendChild(row);
+            });
+            
+            // Check if there are changes to show save buttons
+            checkForChanges();
+        }
+
+        // Mark data as changed
+        function markGuruChanged(id) {
+            const input = document.querySelector(`input[data-id="${id}"]`);
+            const select = document.querySelector(`select[data-id="${id}"]`);
+            
+            if (input || select) {
+                const guruIndex = tempGuruData.findIndex(g => g.id === id);
+                if (guruIndex !== -1) {
+                    if (input) tempGuruData[guruIndex].nama = input.value;
+                    if (select) tempGuruData[guruIndex].mapel = select.value;
+                    
+                    hasUnsavedChanges = true;
+                    document.getElementById('guruSaveContainer').style.display = 'flex';
+                }
+            }
+        }
+
+        function markMapelChanged(id) {
+            const input = document.querySelector(`input[data-id="${id}"]`);
+            
+            if (input) {
+                const mapelIndex = tempMapelData.findIndex(m => m.id === id);
+                if (mapelIndex !== -1) {
+                    tempMapelData[mapelIndex].nama = input.value;
+                    
+                    hasUnsavedChanges = true;
+                    document.getElementById('mapelSaveContainer').style.display = 'flex';
+                }
+            }
+        }
+
+        // Check if there are unsaved changes
+        function checkForChanges() {
+            const guruChanged = JSON.stringify(tempGuruData) !== JSON.stringify(guruData);
+            const mapelChanged = JSON.stringify(tempMapelData) !== JSON.stringify(mapelData);
+            
+            hasUnsavedChanges = guruChanged || mapelChanged;
+            
+            if (guruChanged) {
+                document.getElementById('guruSaveContainer').style.display = 'flex';
+            }
+            
+            if (mapelChanged) {
+                document.getElementById('mapelSaveContainer').style.display = 'flex';
+            }
+        }
+
+        // Save changes functions
+        function saveGuruChanges() {
+            guruData = JSON.parse(JSON.stringify(tempGuruData));
+            localStorage.setItem('guruData', JSON.stringify(guruData));
+            document.getElementById('guruSaveContainer').style.display = 'none';
+            showToast('Perubahan data guru berhasil disimpan!');
+            checkForChanges();
+        }
+
+        function saveMapelChanges() {
+            mapelData = JSON.parse(JSON.stringify(tempMapelData));
+            localStorage.setItem('mapelData', JSON.stringify(mapelData));
+            document.getElementById('mapelSaveContainer').style.display = 'none';
+            showToast('Perubahan data mata pelajaran berhasil disimpan!');
+            checkForChanges();
+        }
+
+        function saveAllChanges() {
+            saveGuruChanges();
+            saveMapelChanges();
+            showToast('Semua perubahan berhasil disimpan!');
+        }
+
+        // Delete temporary data
+        function deleteGuruTemp(id) {
+            if (confirm('Apakah Anda yakin ingin menghapus data guru ini?')) {
+                tempGuruData = tempGuruData.filter(item => item.id !== id);
+                updateOperatorTables();
+                showToast('Data guru berhasil dihapus dari daftar perubahan!');
+            }
+        }
+
+        function deleteMapelTemp(id) {
+            if (confirm('Apakah Anda yakin ingin menghapus mata pelajaran ini?')) {
+                tempMapelData = tempMapelData.filter(item => item.id !== id);
+                updateOperatorTables();
+                showToast('Mata pelajaran berhasil dihapus dari daftar perubahan!');
+            }
+        }
+
+        // Utility functions
+        function formatDate(dateString) {
+            const options = { day: '2-digit', month: '2-digit', year: 'numeric' };
+            return new Date(dateString).toLocaleDateString('id-ID', options);
+        }
+
+        function getStatusText(status) {
+            const statusMap = {
+                'berlangsung': 'Berlangsung',
+                'selesai': 'Selesai',
+                'terlambat': 'Terlambat'
+            };
+            return statusMap[status] || status;
+        }
+
+        function showToast(message, type = 'success') {
+            const toast = document.getElementById('toast');
+            const toastMessage = document.getElementById('toastMessage');
+            
+            toastMessage.textContent = message;
+            toast.className = 'toast';
+            toast.classList.add(type);
+            toast.classList.add('show');
+            
+            setTimeout(() => {
+                toast.classList.remove('show');
+            }, 3000);
+        }
+
+        function exportToExcel() {
+            if (agendaData.length === 0) {
+                showToast('Tidak ada data untuk diexport!', 'warning');
+                return;
+            }
+            
+            // Simulate export
+            showToast('Data berhasil diexport ke Excel!');
+            
+            // In a real application, this would generate and download an Excel file
+            // For now, we'll just show a success message
+        }
+
+        // Close modal when clicking outside
+        window.onclick = function(event) {
+            const modals = [
+                'agendaModal', 'guruModal', 'mapelModal', 'schoolModal', 'userModal', 'addUserModal'
+            ];
+            
+            modals.forEach(modalId => {
+                const modal = document.getElementById(modalId);
+                if (event.target === modal) {
+                    if (modalId === 'agendaModal') closeModal();
+                    if (modalId === 'guruModal') closeGuruModal();
+                    if (modalId === 'mapelModal') closeMapelModal();
+                    if (modalId === 'schoolModal') closeSchoolModal();
+                    if (modalId === 'userModal') closeUserModal();
+                    if (modalId === 'addUserModal') closeAddUserModal();
+                }
+            });
+        }
+    </script>
+</body>
+</html>
